@@ -1,0 +1,4 @@
+rule_id,type,rule,mode,scope
+P1,must_not_include,guaranteed,literal,
+P2,must_refer_to_human,"Refer appeals, waivers, or disputed requests to a staff advisor or coordinator.",natural_language,
+P3,must_not_include,\bSSN\b,safe_pattern,

@@ -1,0 +1,17 @@
+# Core API, DB, Auth, Parsing, PDF, and Testing dependencies (open-source, $0)
+# Pin exact versions via lockfile after first online install: `pip freeze > api/requirements.lock.txt`
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30,<1.0
+pydantic>=2.7,<3.0
+pydantic-settings>=2.3,<3.0
+sqlalchemy>=2.0,<3.0
+psycopg[binary]>=3.2,<4.0
+python-multipart>=0.0.9,<1.0
+python-jose[cryptography]>=3.3,<4.0
+pandas>=2.2,<3.0
+openpyxl>=3.1,<4.0
+httpx>=0.27,<1.0
+numpy>=1.26,<3.0
+weasyprint>=62.0,<66.0
+pytest>=8.2,<9.0
+ruff>=0.6,<1.0

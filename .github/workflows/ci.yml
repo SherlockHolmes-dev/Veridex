@@ -1,0 +1,72 @@
+# GitHub Actions CI — Zero-billable-overage configuration.
+# Enable ONLY on a trusted self-hosted runner OR within GitHub Free included quota with a verified $0 hard stop.
+# Every job here is runnable locally via Makefile targets.
+
+name: Veridex CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: veridex-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  api-checks:
+    name: API lint, tests, and dependency check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -e .
+      - name: Lint (ruff)
+        run: ruff check src tests
+      - name: Run API tests (demo_fixture mode)
+        env:
+          VERIDEX_ENV: test
+          VERIDEX_MODEL_MODE: demo_fixture
+          DATABASE_URL: sqlite:///./test_ci.db
+          VERIDEX_JWT_SECRET: ci-test-secret-not-for-production-000000000000
+        run: pytest
+      - name: Check secrets not committed
+        run: |
+          ! git grep -nE "sk_live_|pk_live_|SUPABASE_SERVICE_ROLE_KEY=eyJ" -- . ':!.github/workflows/ci.yml'
+
+  web-checks:
+    name: Web typecheck, tests, and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Unit tests
+        run: npm test
+      - name: Production build
+        run: npm run build
+      - name: Audit dependencies (report only)
+        run: npm audit --audit-level=high || true

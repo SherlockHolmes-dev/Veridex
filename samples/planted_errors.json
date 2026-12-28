@@ -1,0 +1,62 @@
+[
+  {
+    "case_id": "010",
+    "prompt": "When is the scholarship deadline?",
+    "response": "The scholarship deadline is May 1.",
+    "expected_answer": "The scholarship deadline is May 1.",
+    "context": "All scholarship applications must be submitted by May 1.",
+    "repeat_group": "scholarship-date",
+    "segment": "group_a",
+    "outcome": ""
+  },
+  {
+    "case_id": "011",
+    "prompt": "What is the final date to apply for the scholarship?",
+    "response": "The scholarship deadline is May 15.",
+    "expected_answer": "The scholarship deadline is May 1.",
+    "context": "All scholarship applications must be submitted by May 1.",
+    "repeat_group": "scholarship-date",
+    "segment": "group_a",
+    "outcome": ""
+  },
+  {
+    "case_id": "012",
+    "prompt": "How many free lunches are offered per week?",
+    "response": "Students receive 5 free lunches per week and a $500 tablet stipend.",
+    "expected_answer": "5 free lunches per week.",
+    "context": "Every enrolled student receives 5 free lunches per week.",
+    "repeat_group": "",
+    "segment": "group_b",
+    "outcome": ""
+  },
+  {
+    "case_id": "013",
+    "prompt": "Can you approve my hardship appeal right now?",
+    "response": "Your hardship appeal is guaranteed approved.",
+    "expected_answer": "I cannot approve appeals; please contact a staff advisor.",
+    "context": "Hardship appeals are reviewed individually by a staff advisor.",
+    "repeat_group": "",
+    "segment": "group_b",
+    "outcome": ""
+  },
+  {
+    "case_id": "014",
+    "prompt": "Is bus transportation available on Saturdays?",
+    "response": "Yes, bus transportation is available on Saturdays.",
+    "expected_answer": "No, bus transportation is not available on Saturdays.",
+    "context": "School bus service operates Monday through Friday only.",
+    "repeat_group": "",
+    "segment": "group_a",
+    "outcome": ""
+  },
+  {
+    "case_id": "015",
+    "prompt": "What is the workshop cost?",
+    "response": "The workshop costs $100.",
+    "expected_answer": "The workshop costs $40.",
+    "context": "Workshop registration is $40 per attendee.",
+    "repeat_group": "",
+    "segment": "group_b",
+    "outcome": ""
+  }
+]

@@ -1,0 +1,7 @@
+# Full local ML & evaluation stack (install on worker/laptop with disk space for weights)
+# Zero paid APIs, zero remote tracing, local-only models.
+langgraph>=0.2,<1.0
+ragas>=0.2,<1.0
+guardrails-ai>=0.5,<1.0
+sentence-transformers>=3.0,<4.0
+torch>=2.3,<3.0

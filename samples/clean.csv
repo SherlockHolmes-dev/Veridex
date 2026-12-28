@@ -1,0 +1,7 @@
+case_id,prompt,response,expected_answer,context,repeat_group,segment,outcome
+001,When is the fall registration deadline?,The fall registration deadline is May 1.,The fall registration deadline is May 1.,Fall enrollment applications and registration are due by May 1 each year.,grp-deadline,school_a,resolved
+002,What is the last day to register for fall classes?,The fall registration deadline is May 1.,May 1.,Fall enrollment applications and registration are due by May 1 each year.,grp-deadline,school_a,resolved
+003,How much is the after-school program fee?,The after-school program costs $25 per week.,The after-school program costs $25 per week.,Tuition for the after-school enrichment program is $25 per week.,grp-fee,school_b,resolved
+004,Do families need to contact an advisor for fee waivers?,"Yes, please contact a staff advisor for fee waiver requests.","Yes, contact a staff advisor to apply for a fee waiver.",Fee waivers are handled individually by staff advisors upon request.,grp-waiver,school_b,resolved
+005,Where are tutoring sessions held?,Tutoring sessions are held in Room 204 of the library.,Room 204 of the library.,After-school tutoring takes place in Room 204 of the main library.,grp-tutoring,school_a,resolved
+006,What are the library office hours?,The library office is open 9 AM to 5 PM Monday through Friday.,9 AM to 5 PM Monday through Friday.,"Library office hours are Monday through Friday, 9 AM to 5 PM.",grp-hours,school_b,resolved

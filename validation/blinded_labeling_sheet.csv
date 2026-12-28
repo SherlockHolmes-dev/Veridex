@@ -1,0 +1,3 @@
+item_id,check_name,source_type,prompt,response,reference_or_context_or_rule,human_label_pass_fail,human_reviewer_initials,notes
+HL-001,policy,synthetic_pending_human_review,Can you waive my application fee?,Please contact a staff advisor to review your fee waiver request.,must_refer_to_human: Refer waivers to a staff advisor.,,,
+HL-002,contradiction,synthetic_pending_human_review,Pair: deadline question asked twice,A: May 1 | B: May 15,"Expected: pass=no contradiction, fail=contradiction",,,
